@@ -1,5 +1,26 @@
 # safarism — Context
 
+Brochure site for **Safari Supermarket**, the family grocery in Grand Rapids, MI. Workspace project id is **`safari`** (this directory is `repos/safarism`).
+
+## Current State
+
+**Audit 2026-09-06 — status: active, live, in sync.**
+
+`safarism.com` serves **200 directly at the apex**, with `www` 301ing to it — inverted from lmno / writing / betbuffer, which all redirect apex → www. That is deliberate. Amplify app `d19tdnpxsxl0d8` auto-builds from `main` and last built **2026-08-15 (job 9, SUCCEED)** at the current HEAD. Route53 zone `Z0980712B6Q1FSFIJ4MK` (8 records — the Amplify records plus SPF/DMARC/DKIM). The domain association now reads **`AVAILABLE`**; the `verified: False` oddity noted at cutover has since settled and the caveat below is retired.
+
+Deliberately a brochure: inventory, online ordering, delivery apps and accounting all run through the **Clover POS** and must never move into this site. Store facts live in `lib/site.ts`.
+
+**Two loose ends:**
+
+1. **Stray brand originals.** `public/brand/logowithaddress.png` and `public/brand/mark2.png` (both dated 2026-02-01) sit **untracked** in the working tree and are referenced by nothing in `app/`, `components/` or `lib/`. The cutover note below says the originals were moved to `output/brand-originals/`; that cleanup was incomplete. Safe to delete.
+2. **Shared contact form** — still open, see the bottom of this file.
+
+**Project record note:** a duplicate `safarism` project record was auto-created during the 2026-09-05 harness cutover (seeded from the repo directory name) alongside the canonical `safari` record. It has since been deleted and the workspace config now maps this directory to id **`safari`**. Use `safari`.
+
+---
+
+## Shipped log
+
 **2026-08-15 (T-2) — SHIPPED.** Redesigned around the real Safari Supermarket brand. Prince approved the before/after screenshots (`output/screenshots/safarism-redesign/`), asked for three copy edits (no hero caption, "grocer", plain sentences instead of dashes), then gave the go. Merged `safarism-redesign` → `main` (fast-forward, `aa73363`), pushed; Amplify job **6** SUCCEED (18:20 MT); live HTML verified via CloudFront: `/brand/mark.png`, `/icon.png`, `/apple-icon.png`, `/opengraph-image.png` all 200 and referenced. Worktree removed, branch deleted.
 
 Follow-up 2026-08-15 18:29 MT: `lib/site.ts` `description` + `tagline` and the footer line aligned with Prince's copy rules ("grocer", no dashes) — commit `a72887e`, Amplify job **8** SUCCEED; live `/` and `/contact` render zero em dashes and zero "neighborhood grocery" (the `<title>` still says "Local Grocery Store in Grand Rapids, MI" on purpose: it's the SEO category phrase, not the store description — change it if Prince wants). Prince's original logo files were moved to `output/brand-originals/` (gitignored, throwaway) once normalised into `public/brand/`.
@@ -15,6 +36,10 @@ What changed:
 
 Infra state (unchanged from T-1):
 - Amplify app `d19tdnpxsxl0d8` (us-west-2, profile personal), auto-deploys `main`; build needs node 24 + linux lockfile (`amplify.yml` pins nvm 24).
-- Route53 zone `Z0980712B6Q1FSFIJ4MK`; apex A alias + www CNAME → CloudFront `d15x0oj9nvw39x`; www 301→apex custom rule. Registrar stays Squarespace Domains (nameservers delegated). Cutover completed 2026-08-15; note the Amplify domain association shows the apex `verified: False` even though it resolves and serves 200 — harmless, but a stale local resolver still holding Squarespace answers will see an apex↔www 301 loop until its cache expires.
+- Route53 zone `Z0980712B6Q1FSFIJ4MK`; apex A alias + www CNAME → CloudFront `d15x0oj9nvw39x`; www 301→apex custom rule. Registrar stays Squarespace Domains (nameservers delegated). Cutover completed 2026-08-15. (The apex `verified: False` reading noted at cutover has since cleared — the domain association read `AVAILABLE` on 2026-09-06.)
 
-Open: swap `lib/site.ts` `formspreeEndpoint` to a Safari-specific Formspree form notifying uantoinette@gmail.com (I-7). Currently reuses lmno's form; submissions tagged `_subject: Safari Supermarket website`.
+## Open
+
+Swap `lib/site.ts` `formspreeEndpoint` to a Safari-specific Formspree form notifying uantoinette@gmail.com — task **T-4**. The site currently reuses **lmno's** form (`xpqovwre`, also used by princemugisha.com), with submissions tagged `_subject: Safari Supermarket website`, so all three sites land in one inbox.
+
+> Was filed as `I-7`; the I-N idea id space was removed from the harness on 2026-08-16 (T-3) and it lives on as **T-4**.
