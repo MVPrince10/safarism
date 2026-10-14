@@ -2,7 +2,7 @@
 
 ## Overview
 
-`safarism` — the public website for **Safari Supermarket LLC**, a family-run grocery at 1324 Burton St SE, Grand Rapids, MI (operators Odon + Antoinette; Prince is remote admin). Live at **safarism.com** on AWS Amplify (personal account, us-west-2). It is a **brochure site**: hours, address, phone, email, photos, a contact form. That's the whole job — every "store feature" (inventory, online ordering, DoorDash/Uber Eats, accounting) goes through the Clover POS ecosystem, never this site. If you're tempted to add a cart or catalog here, stop.
+`safarism` — the public website for **Safari Supermarket LLC**, a family-run grocery at 1324 Burton St SE, Grand Rapids, MI. Antoinette runs the store; Prince is remote admin. Live at **safarism.com** on AWS Amplify. It is a **brochure site**: hours, address, phone, email, photos, and a contact form. Inventory, ordering, delivery apps, and accounting stay in Clover.
 
 ## Commands
 
@@ -33,7 +33,6 @@ npm run lint
 
 ## Conventions
 
-- Deploy = push to `main`; Amplify auto-builds. Watch: `aws amplify list-jobs --app-id <id> --branch-name main --profile personal` (app id in the root `docs/architecture.md`).
-- Personal identity only: remote `git@github-personal:MVPrince10/safarism.git`, AWS `--profile personal`. Never Subtotal's.
+- Deploy = push to `main`; Amplify auto-builds. The app id lives in root `docs/architecture.md`.
 - Tone: plain, warm, no marketing fluff. Real facts only — if hours/phone change, change `lib/site.ts`.
 - Domain `safarism.com` is registered at Squarespace Domains (paid through 2029-02) with nameservers delegated to Route53 — DNS records live in Route53, not Squarespace.
