@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import StoreInfo from "@/components/store-info";
 import { site } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (
@@ -66,6 +69,13 @@ export default function HomePage() {
             <span aria-hidden className="mt-4 block h-[3px] w-12 bg-sun" />
           </div>
           <StoreInfo tone="dark" layout="row" />
+          <iframe
+            title={`Map: ${site.name}, ${site.address.street}`}
+            src={site.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="mt-10 block w-full h-[300px] rounded-[4px] border border-forest"
+          />
         </div>
       </section>
 
@@ -102,6 +112,12 @@ export default function HomePage() {
               ask. And if we don&apos;t have it, we&apos;ll tell you plainly.
             </p>
           </div>
+          <Link
+            href="/products"
+            className="mt-6 inline-block text-[15px] font-semibold text-forest underline underline-offset-4 decoration-1 hover:text-forest-deep"
+          >
+            See what we carry
+          </Link>
 
           <figure className="mt-10 min-w-0">
             <div className="relative aspect-[3/2] overflow-hidden rounded-[4px] border border-line bg-cream-deep">

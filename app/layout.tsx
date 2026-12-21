@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Source_Sans_3 } from "next/font/google";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import StoreSchema from "@/components/store-schema";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${outfit.variable} ${sourceSans.variable}`}>
       <body className="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col text-[17px] leading-relaxed">
+        <StoreSchema />
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />

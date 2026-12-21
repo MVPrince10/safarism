@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Safari Supermarket in Grand Rapids, MI: questions about specialty imports, stock checks, hours and directions.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

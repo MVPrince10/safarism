@@ -27,6 +27,8 @@ export default function Footer() {
           <p>
             <Link href="/#visit" className="text-ink-soft hover:text-forest">Hours</Link>
             <span aria-hidden className="mx-2 text-line">|</span>
+            <Link href="/products" className="text-ink-soft hover:text-forest">Products</Link>
+            <span aria-hidden className="mx-2 text-line">|</span>
             <Link href="/contact" className="text-ink-soft hover:text-forest">Contact</Link>
           </p>
           <p className="text-ink-muted">EBT/SNAP accepted.</p>

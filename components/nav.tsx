@@ -8,8 +8,11 @@ export default function Nav() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
         <Wordmark />
         <nav className="flex items-center gap-5 sm:gap-7 text-[15px] font-medium text-ink-soft">
-          <Link href="/#visit" className="hover:text-forest transition-colors">
+          <Link href="/#visit" className="hidden sm:inline hover:text-forest transition-colors">
             Hours
+          </Link>
+          <Link href="/products" className="hover:text-forest transition-colors">
+            Products
           </Link>
           <Link href="/contact" className="hover:text-forest transition-colors">
             Contact
