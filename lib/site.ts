@@ -24,7 +24,8 @@ export const site = {
   // `schemaDays`/`opens`/`closes` feed the schema.org data: keep them equal to `days`/`time`.
   hours: [
     { days: "Monday – Friday", time: "9:30 am – 9:00 pm", schemaDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:30", closes: "21:00" },
-    { days: "Saturday – Sunday", time: "10:00 am – 9:00 pm", schemaDays: ["Saturday", "Sunday"], opens: "10:00", closes: "21:00" },
+    { days: "Saturday", time: "10:00 am – 9:00 pm", schemaDays: ["Saturday"], opens: "10:00", closes: "21:00" },
+    { days: "Sunday", time: "9:30 am – 9:00 pm", schemaDays: ["Sunday"], opens: "09:30", closes: "21:00" },
   ],
   // What is on the shelves, from the store's own item list (2026-12-20). No prices: the register holds them.
   carry: [
