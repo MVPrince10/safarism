@@ -3,73 +3,42 @@
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
-type FormStatus = "idle" | "sending" | "success" | "error";
+type Words = Record<"name" | "email" | "message" | "send" | "sending" | "sent" | "thanks" | "error", string>;
 
-const inputClass =
-  "w-full rounded-[3px] border border-line bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/20 transition-colors";
+const subject = "Safari Supermarket website: new message";
 
-export default function ContactForm() {
-  const [status, setStatus] = useState<FormStatus>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+/** Posts to Formspree. Without JavaScript the form still posts there by itself. */
+export default function ContactForm({ words, icon, call }: { words: Words; icon: React.ReactNode; call: React.ReactNode }) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
-    setErrorMessage("");
-
-    const formData = new FormData(e.currentTarget);
-    const data = {
-      name: formData.get("name") as string,
-      email: formData.get("email") as string,
-      message: formData.get("message") as string,
-      _subject: "Safari Supermarket website: new message",
-    };
-
     try {
       const res = await fetch(site.formspreeEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))),
       });
-      if (!res.ok) throw new Error("Couldn't send your message. Please try again or call us.");
-      setStatus("success");
-    } catch (err) {
+      setStatus(res.ok ? "sent" : "error");
+    } catch {
       setStatus("error");
-      setErrorMessage(err instanceof Error ? err.message : "Something went wrong.");
     }
   }
 
-  if (status === "success") {
-    return (
-      <div className="rounded-[4px] border border-line bg-white p-8">
-        <p className="font-display font-semibold text-forest text-lg">Message sent.</p>
-        <p className="mt-1 text-ink-soft">Thanks. We&apos;ll get back to you within a day.</p>
-      </div>
-    );
-  }
+  if (status === "sent") return <div className="sent" role="status"><h2>{words.sent}</h2><p>{words.thanks}</p></div>;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div>
-        <label htmlFor="name" className="block text-[15px] font-medium text-ink mb-1.5">Name</label>
-        <input id="name" name="name" type="text" required className={inputClass} placeholder="Your name" />
-      </div>
-      <div>
-        <label htmlFor="email" className="block text-[15px] font-medium text-ink mb-1.5">Email</label>
-        <input id="email" name="email" type="email" required className={inputClass} placeholder="you@example.com" />
-      </div>
-      <div>
-        <label htmlFor="message" className="block text-[15px] font-medium text-ink mb-1.5">Message</label>
-        <textarea id="message" name="message" required rows={5} className={`${inputClass} resize-none`} placeholder="Looking for something specific? Ask us." />
-      </div>
-      {status === "error" && <p className="text-[15px] text-rust">{errorMessage}</p>}
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="rounded-[3px] bg-forest text-cream px-6 py-3 text-[15px] font-semibold hover:bg-forest-deep disabled:opacity-50 transition-colors"
-      >
-        {status === "sending" ? "Sending…" : "Send message"}
-      </button>
+    <form className="write" action={site.formspreeEndpoint} method="post" onSubmit={handleSubmit}>
+      <input type="hidden" name="_subject" value={subject} />
+      <label htmlFor="name">{words.name}</label>
+      <input id="name" name="name" type="text" required autoComplete="name" />
+      <label htmlFor="email">{words.email}</label>
+      <input id="email" name="email" type="email" required autoComplete="email" />
+      <label htmlFor="message">{words.message}</label>
+      <textarea id="message" name="message" required rows={5} />
+      <div role="alert">{status === "error" && <><p className="wrong">{words.error}</p>{call}</>}</div>
+      <button type="submit" className="press way" disabled={status === "sending"}>{icon}<span>{status === "sending" ? words.sending : words.send}</span></button>
     </form>
   );
 }

@@ -1,4 +1,6 @@
-import { site } from "@/lib/site";
+import { aisles } from "@/lib/foods";
+import { hours, site, specialHours } from "@/lib/site";
+import { t } from "@/lib/words";
 
 /** schema.org GroceryStore for search engines and maps. Every fact comes from lib/site.ts. */
 export default function StoreSchema() {
@@ -8,13 +10,11 @@ export default function StoreSchema() {
     "@id": `${site.url}/#store`,
     name: site.name,
     legalName: site.legalName,
-    description: site.description,
+    description: t("en", "desc_home"),
     url: site.url,
     telephone: "+1-" + site.phone,
-    email: site.email,
-    image: [`${site.url}/photos/store-1.jpg`, `${site.url}/photos/store-2.jpg`, `${site.url}/photos/store-3.jpg`],
+    image: [`${site.url}/photos/store-1.jpg`],
     logo: `${site.url}/brand/mark.png`,
-    priceRange: "$",
     paymentAccepted: "Cash, Credit Card, Debit Card, EBT, SNAP",
     currenciesAccepted: "USD",
     address: {
@@ -27,18 +27,21 @@ export default function StoreSchema() {
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
     hasMap: site.mapsUrl,
-    areaServed: { "@type": "City", name: "Grand Rapids" },
-    openingHoursSpecification: site.hours.map((h) => ({
+    areaServed: { "@type": "City", name: site.address.city },
+    openingHoursSpecification: hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.weekdays, opens: h.opens, closes: h.closes })),
+    // A day marked closed is written the way Google asks for it: open and close both at midnight
+    specialOpeningHoursSpecification: Object.entries(specialHours).map(([date, h]) => ({
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.schemaDays,
-      opens: h.opens,
-      closes: h.closes,
+      validFrom: date,
+      validThrough: date,
+      opens: h === "closed" ? "00:00" : h.opens,
+      closes: h === "closed" ? "00:00" : h.closes,
     })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "What we carry",
+      name: t("en", "we_carry"),
       url: `${site.url}/products`,
-      itemListElement: site.carry.map((c) => ({ "@type": "OfferCatalog", name: c.name })),
+      itemListElement: aisles.map((a) => ({ "@type": "OfferCatalog", name: t("en", `aisle_${a}`) })),
     },
   };
   // "<" is escaped so no item name can close the script tag.
