@@ -26,7 +26,7 @@ await page.goto(base);
 await page.addStyleTag({ content: `
   .scene-home{min-height:630px!important;height:630px} .scene nav,.scene header button,.front a,.front p:first-child,.scene header p{display:none!important}
   .front p{font:400 34px var(--font-bowlby)!important} .front>div{padding-bottom:34px!important} .names{max-width:585px!important;margin-top:6px!important}
-  .stratum .edge{display:none} .hills{height:300px!important} .tree{width:470px!important} .scene header{padding-top:20px!important}` });
+  .stratum .edge{display:none} .hills{height:300px!important} .tree{width:470px!important} .front>.sun{bottom:calc(100% + 272px)!important} .front>.birds{bottom:calc(100% + 370px)!important;right:36px!important} .scene header{padding-top:20px!important}` });
 await page.waitForTimeout(500);
 await sharp(await page.screenshot()).png({ palette: true, colours: 128 }).toFile("app/opengraph-image.png");
 await browser.close();

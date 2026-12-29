@@ -67,41 +67,56 @@ p { text-wrap: pretty; }
   box-shadow: 0 0 0 var(--cut) var(--line), 0 0 0 calc(var(--d) * 0.42) var(--halo);
   transition: background-color 1.2s;
 }
-.scene-home .sun { --ground: 50%; --rise: 7%; }
-@media (min-width: 768px) { .scene-home .sun { --ground: 32%; bottom: calc(var(--ground) + 22% * var(--h) * var(--h)); left: calc(12% + 51% * min(1, var(--p) * 3) - 22% * max(0, var(--p) - 0.5)); } } /* up past the name, down into the gap between the hills */
+/* Home: sun, birds, ridge and tree are measured up from the front hill, so the sun clears both the name and the ridge.
+   --foot is the front hill's height, --name the bottom of the name, --gap the sky between them. */
+.scene-home {
+  --tall: max(100svh, 600px); --foot: 247px; --name: calc(88px + 0.4 * min(100vw - 40px, 60svh));
+  --gap: calc(var(--tall) - var(--foot) - var(--name));
+  --hills: calc(var(--gap) * 0.62); --tree: clamp(150px, var(--gap) * 0.8, 290px); --disc: clamp(64px, var(--gap) * 0.34, 132px);
+  --low: calc(var(--hills) * 0.88 + var(--disc) * 0.2); --high: max(var(--low), var(--gap) - var(--disc) / 2 - 12px);
+  --x0: 16vw; --x1: 76vw;
+}
+@media (min-width: 640px) { .scene-home { --foot: 319px; } }
+@media (min-width: 768px) {
+  .scene-home {
+    --foot: 306px; --hills: clamp(150px, 82svh - 355px, 480px); --tree: clamp(290px, min(42vw, 62svh), 640px); --disc: clamp(118px, min(17vw, 26svh), 230px);
+    --low: calc(max(var(--tree) * 0.68 - 26px, var(--hills) * 0.88) + var(--disc) * 0.15); --high: max(var(--low), var(--tall) - var(--foot) - 80px - var(--disc) / 2);
+    --x0: calc(max(32px, 50vw - 608px) + min(46vw, 72svh) + var(--disc) * 0.92 + 6px); --x1: calc(100vw - var(--disc) / 2 - 48px);
+  }
+}
+@media (min-width: 768px) and (orientation: portrait) { .scene-home { --hills: 340px; } }
+@media (min-width: 1024px) { .scene-home { --foot: 172px; } }
+.scene-home .sun { --d: var(--disc); left: calc(var(--x0) + (var(--x1) - var(--x0)) * var(--p)); bottom: calc(100% + var(--low) + (var(--high) - var(--low)) * var(--h) - var(--d) / 2); }
 .scene-page .sun { --d: clamp(70px, 11vw, 150px); --ground: 112px; --rise: 26px; left: calc(91% + 2% * var(--p)); }
 @media (min-width: 1024px) { .scene-page .sun { --ground: 34%; --rise: 22%; left: calc(62% + 27% * var(--p)); } }
-html[data-phase="night"] .sun { left: 76%; bottom: 55%; background: var(--sky); box-shadow: none; }
+html[data-phase="night"] .sun { --p: 0.7; --h: 1; background: var(--sky); box-shadow: none; }
 .moon, .stars { display: none; } /* night only */
 html[data-phase="night"] :is(.moon, .stars) { display: block; }
 html[data-phase="night"] .scene .birds { display: none; }
 
 html[data-phase="night"] .scene-page .sun { bottom: calc(var(--hills) + 8px); left: 86%; }
-@media (min-width: 768px) { html[data-phase="night"] .scene-home .sun { left: 63%; bottom: 60%; } html[data-phase="night"] .scene-page .sun { bottom: 46%; left: 80%; } }
+@media (min-width: 768px) { html[data-phase="night"] .scene-page .sun { bottom: 46%; left: 80%; } }
 /* Stars keep to the part of the sky that holds no words. */
 .stars { position: absolute; left: 0; top: 235px; width: 100%; height: 30%; }
 .scene-page .stars { top: 0; left: auto; right: 0; width: 26%; height: 100%; }
 @media (max-width: 767px) { html[data-phase="night"] .scene-page .stars { display: none; } }
 @media (min-width: 768px) { .stars, .scene-page .stars { left: 52%; top: 84px; width: 48%; height: 70%; } }
 
-.hills { position: absolute; left: 0; bottom: 100%; width: 100%; height: clamp(150px, 82svh - 355px, 480px); }
-@media (max-width: 767px) { .scene-home .hills { height: clamp(150px, 82svh - 405px, 400px); } }
-@media (min-width: 768px) and (orientation: portrait) { .scene-home .hills { height: 340px; } html:not([data-phase="night"]) .scene-home .sun { --ground: 47%; } }
+.hills { position: absolute; left: 0; bottom: 100%; width: 100%; height: var(--hills); }
 .scene-page { --hills: clamp(170px, 16vw, 240px); }
-.scene-page .hills { height: var(--hills); }
 .page-ground { position: relative; height: 0; margin-top: calc(var(--hills) - 4px); }
-.birds { position: absolute; right: 8%; top: 32%; width: clamp(84px, 10vw, 150px); fill: var(--on-sky); }
+.birds { position: absolute; right: 8%; bottom: calc(100% + var(--hills) * 0.92 + 14px); width: clamp(84px, 10vw, 150px); fill: var(--on-sky); }
 .scene-page .birds { display: none; }
-@media (min-width: 768px) { .birds { top: 17%; right: 14%; } }
-@media (min-width: 1024px) { .scene-page .birds { display: block; right: 38%; top: 24%; width: 96px; } }
+@media (min-width: 768px) { .birds { bottom: calc(100% + var(--low) + 10px); right: 9%; } }
+@media (min-width: 1024px) { .scene-page .birds { display: block; right: 38%; top: 24%; bottom: auto; width: 96px; } }
 
 .front { position: relative; background: var(--front); color: var(--color-cream); transition: background-color 1.2s; }
 .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--edge-h, clamp(46px, 7vw, 110px)); overflow: visible; }
-.tree { position: absolute; width: clamp(290px, 42vw, 640px); right: clamp(8px, 2.2vw, 60px); bottom: calc(100% - 26px); overflow: visible; }
+.tree { position: absolute; width: var(--tree); right: clamp(8px, 2.2vw, 60px); bottom: calc(100% - 26px); overflow: visible; }
 .tree-under { clip-path: inset(-20px -20px 34px -20px); }
 .tree-line { stroke: var(--line); stroke-width: calc(var(--cut) * 2); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
-@media (max-width: 767px) and (max-height: 720px) { .tree { width: 200px; } .scene-home .sun { --d: 92px; --rise: 0%; --ground: 46%; } .scene-home .birds { display: none; } }
+@media (max-width: 767px) and (max-height: 720px) { .scene-home .birds { display: none; } }
 
 /* With a word typed, the hills step aside so the answer sits right under the box. */
 .scene-page:has([data-searching]) :is(.hills, .try) { display: none; }

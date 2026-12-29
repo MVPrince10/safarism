@@ -32,17 +32,22 @@ function Sun() {
   );
 }
 
-function SkyArt() {
+function Birds() {
+  return (
+    <svg className="birds" viewBox="0 0 150 100">
+      <path d="M2 62C16 54 26 60 32 70C38 62 50 60 62 64C50 66 42 74 40 84C32 88 26 84 27 78C24 68 14 62 2 62ZM76 40C92 34 102 38 107 48C116 34 128 28 146 26C132 34 122 46 118 60C108 66 102 62 103 56C100 46 92 40 76 40ZM22 8C32 6 38 10 42 17C48 10 56 8 66 9C56 13 50 20 47 28C41 31 37 28 38 24C36 16 30 11 22 8Z" />
+    </svg>
+  );
+}
+
+function SkyArt({ home }: { home: boolean }) {
   return (
     <div className="scene-art" aria-hidden>
       <svg className="stars" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMin slice" fill="none" stroke="#fbf6ea" strokeLinecap="round">
         <path className="t" d={STARS_A} strokeWidth="7" />
         <path className="t" d={STARS_B} strokeWidth="4.5" />
       </svg>
-      <Sun />
-      <svg className="birds" viewBox="0 0 150 100">
-        <path d="M2 62C16 54 26 60 32 70C38 62 50 60 62 64C50 66 42 74 40 84C32 88 26 84 27 78C24 68 14 62 2 62ZM76 40C92 34 102 38 107 48C116 34 128 28 146 26C132 34 122 46 118 60C108 66 102 62 103 56C100 46 92 40 76 40ZM22 8C32 6 38 10 42 17C48 10 56 8 66 9C56 13 50 20 47 28C41 31 37 28 38 24C36 16 30 11 22 8Z" />
-      </svg>
+      {!home && <><Sun /><Birds /></>}
     </div>
   );
 }
@@ -80,8 +85,8 @@ export default function Scene({ children, front, kind = "page", ground = "var(--
   const home = kind === "home";
   return (
     <div className={`scene scene-${kind}`}>
-      <SkyArt />
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-4 sm:px-8 sm:pt-6">
+      <SkyArt home={home} />
+      <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-4 sm:px-8 sm:pt-6">
         {home ? <p className="max-w-[13rem] text-lg leading-tight font-semibold sm:max-w-none">African and international groceries</p> : <Mark />}
         <nav aria-label="Main" className="hidden items-center gap-8 text-lg font-semibold lg:flex">
           <Link href="/products" className="underline-offset-8 hover:underline">Find a food</Link>
@@ -94,6 +99,8 @@ export default function Scene({ children, front, kind = "page", ground = "var(--
       <div className="mx-auto w-full relative z-10 max-w-7xl flex-1 px-5 sm:px-8">{children}</div>
       {home ? (
         <div className="front">
+          <Sun />
+          <Birds />
           <Hills />
           <Acacia line />
           <Edge fill="var(--front)" />
