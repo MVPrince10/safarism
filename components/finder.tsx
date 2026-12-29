@@ -28,7 +28,10 @@ export function FinderInput() {
 
   useEffect(() => {
     const read = () => setQuery(new URLSearchParams(location.search).get("q") ?? "");
-    read();
+    // On a slow phone people type before this script arrives. Keep what they typed.
+    const early = (document.getElementById("q") as HTMLInputElement).value;
+    if (early) setQuery(early);
+    else read();
     addEventListener("popstate", read);
     return () => removeEventListener("popstate", read);
   }, []);
