@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { aisles, findFoods, foods, type Food } from "@/lib/foods";
+import { aisles, findFoods, foods, plain, type Food } from "@/lib/foods";
 import { site } from "@/lib/site";
 import FoodArt from "./food-art";
 
@@ -45,6 +45,7 @@ export function FinderInput() {
   return (
     <form
       role="search"
+      data-searching={q.trim() ? "" : undefined}
       className="max-w-2xl"
       onSubmit={(e) => {
         e.preventDefault();
@@ -66,7 +67,7 @@ export function FinderInput() {
           </button>
         )}
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="try mt-4 flex flex-wrap gap-2">
         {TRY.map((t) => (
           <button key={t} type="button" onClick={() => setQuery(t)} className="paper min-h-11 bg-cream px-4 text-[1.0625rem] font-semibold text-ink hover:bg-white">
             {t}
@@ -86,7 +87,7 @@ function Tile({ food, i }: { food: Food; i: number }) {
   return (
     <li className={`paper overflow-hidden ${ground(i)}`}>
       <FoodArt name={food.art!} className="mx-auto w-full max-w-[250px] p-5 pb-2" />
-      <div className="p-4 pt-1 sm:p-5 sm:pt-2">
+      <div className="p-3 pt-1 min-[380px]:p-4 min-[380px]:pt-1 sm:p-5 sm:pt-2">
         <h2 className="font-display text-[clamp(0.9rem,4.9vw,1.6rem)] leading-[1.12] md:text-[clamp(1.05rem,1.9vw,1.6rem)]">
           {food.names!.map((n) => <span key={n.name} className="block">{n.name}</span>)}
         </h2>
@@ -99,33 +100,41 @@ function Tile({ food, i }: { food: Food; i: number }) {
 
 function Row({ food }: { food: Food }) {
   return (
-    <li className="break-inside-avoid py-2.5">
-      <p className="font-display text-xl leading-tight text-forest">{food.names?.map((n) => n.name).join(", ") ?? food.en}</p>
-      {food.names && <p className="leading-snug">{food.en}</p>}
+    <li className="break-inside-avoid py-2">
+      {food.names && <p className="font-display text-xl leading-tight text-forest">{food.names.map((n) => n.name).join(", ")}</p>}
+      <p className="leading-snug">{food.en}</p>
     </li>
   );
 }
 
-/** The best match, as big as it deserves. */
-function Best({ food }: { food: Food }) {
+/** The best match. It answers in the visitor's own word: that name comes first and biggest. */
+function Best({ food, q }: { food: Food; q: string }) {
+  const names = food.names ?? [{ name: food.en, from: "" }];
+  const typed = Math.max(0, names.findIndex((n) => plain(n.name).startsWith(plain(q))));
+  const [first, ...others] = [names[typed], ...names.filter((_, i) => i !== typed)];
   return (
-    <div className={`paper grid items-center gap-x-10 bg-amber p-6 sm:p-10 ${food.art ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : ""}`}>
-      {food.art && <FoodArt name={food.art} className="mx-auto mb-5 w-full max-w-[210px] md:mb-0 md:max-w-[360px]" />}
+    <div className={`paper grid items-center gap-x-10 bg-amber p-6 sm:p-10 ${food.art ? "md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : ""}`}>
       <div>
-        <h2 className="text-2xl font-semibold">{food.en}</h2>
-        <ul className="mt-2 space-y-1.5">
-          {(food.names ?? [{ name: food.en, from: "" }]).map((n) => (
-            <li key={n.name} className="flex flex-wrap items-baseline gap-x-4">
-              <span className="font-display text-[clamp(2.2rem,6vw,4.6rem)] leading-[1.04]">{n.name}</span>
-              <span>{n.from}</span>
-            </li>
-          ))}
-        </ul>
-        {food.note && <p className="mt-4 max-w-prose text-xl leading-normal">{food.note}</p>}
+        <h2 className="font-display text-[clamp(2.9rem,9vw,7rem)] leading-none [overflow-wrap:anywhere]">{first.name}</h2>
+        <p className="mt-1.5 text-xl leading-snug">
+          {food.names ? <><span className="font-semibold">{food.en}</span>. {first.from}.</> : "On our list."}
+        </p>
+        {others.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-2">
+            {others.map((n) => (
+              <li key={n.name}>
+                <span className="block font-display text-[1.6rem] leading-tight sm:text-[2rem]">{n.name}</span>
+                <span className="block text-base leading-snug">{n.from}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {food.note && <p className="mt-5 max-w-prose text-xl leading-normal">{food.note}</p>}
         <p className="mt-5">
           Want to be sure it is in today? <a href={site.phoneHref} className="font-semibold whitespace-nowrap underline underline-offset-4">Call {site.phone}</a>
         </p>
       </div>
+      {food.art && <FoodArt name={food.art} className="mx-auto mt-6 w-full max-w-[230px] md:mt-0 md:max-w-[380px]" />}
     </div>
   );
 }
@@ -145,16 +154,16 @@ export function FinderResults() {
           <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
             {foods.filter((f) => f.art).map((f, i) => <Tile key={f.id} food={f} i={i} />)}
           </ul>
-          <h2 className="mt-20 font-display text-[2.2rem] leading-[1.02] text-forest sm:mt-28 sm:text-[3.6rem]">Aisle by aisle</h2>
+          <h2 className="mt-20 font-display text-[2.2rem] leading-[1.02] text-forest sm:mt-28 sm:text-[3.6rem]">Also in the store</h2>
           {aisles.map((aisle) => (
             <section key={aisle} className="mt-12 grid gap-x-16 gap-y-3 sm:mt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-              <h3 className="max-w-[16ch] text-2xl leading-tight font-semibold sm:text-[1.7rem]">{aisle}</h3>
-              <Rows items={foods.filter((f) => f.aisle === aisle)} />
+              <h3 className="max-w-[16ch] font-display text-[1.6rem] leading-[1.1] text-rust sm:text-[1.9rem]">{aisle}</h3>
+              <Rows items={foods.filter((f) => f.aisle === aisle && !f.art)} />
             </section>
           ))}
         </>
       )}
-      {best && <Best food={best} />}
+      {best && <Best food={best} q={q} />}
       {more.length > 0 && (
         <section className="mt-12 grid gap-x-16 gap-y-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <h2 className="text-2xl leading-tight font-semibold sm:text-[1.7rem]">Also close to “{q}”</h2>

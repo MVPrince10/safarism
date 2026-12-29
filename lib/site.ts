@@ -16,8 +16,9 @@ export const site = {
     "https://www.google.com/maps/search/?api=1&query=Safari+Supermarket+1324+Burton+St+SE+Grand+Rapids+MI+49507",
   // US Census geocoder, 2026-12-21, for the map pin in the structured data.
   geo: { lat: 42.927107, lng: -85.635386 },
+  // By address, not by name: the named place card shows a star rating.
   mapEmbedUrl:
-    "https://www.google.com/maps?q=Safari+Supermarket,+1324+Burton+St+SE,+Grand+Rapids,+MI+49507&output=embed",
+    "https://www.google.com/maps?q=1324+Burton+St+SE,+Grand+Rapids,+MI+49507&output=embed",
   phone: "801-915-3680",
   phoneHref: "tel:+18019153680",
   timeZone: "America/Detroit",

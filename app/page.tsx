@@ -59,15 +59,16 @@ export default function HomePage() {
       <Scene
         kind="home"
         front={
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="font-display text-[1.42rem] leading-[1.1] text-balance sm:text-[2.2rem]"><StoreStatus /></p>
+              <p className="font-display text-[clamp(1.15rem,5.8vw,1.42rem)] leading-[1.1] text-balance sm:text-[2.2rem]"><StoreStatus /></p>
               <p className="mt-1.5 text-lg leading-snug">{site.address.street}, {site.address.city}<span className="block lg:inline"><span className="hidden lg:inline">. </span>EBT/SNAP accepted</span></p>
             </div>
             <div className="grid grid-cols-2 gap-3 md:flex">
               <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sun paper">Directions</a>
               <a href={site.phoneHref} className="btn paper">Call<span className="hidden whitespace-nowrap tabular-nums lg:inline"> {site.phone}</span></a>
             </div>
+            <Link href="/products" className="-mb-3 py-1 text-lg leading-snug lg:hidden">Isombe, matoke, ulezi? <span className="font-semibold whitespace-nowrap underline underline-offset-4">Find a food</span></Link>
           </div>
         }
       >
@@ -93,16 +94,16 @@ export default function HomePage() {
 
       {HILLS.map((h, i) => <Hill key={h.food.id} item={h} i={i} />)}
 
-      <section className="stratum bg-cream">
-        <Edge fill="var(--color-cream)" line={2} />
-        <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8">
-          <h2 className="font-display text-[2.2rem] leading-[1.02] text-forest sm:text-[3.6rem]">Also on the shelves</h2>
+      <section className="stratum bg-forest text-cream">
+        <Edge fill="var(--color-forest)" line={2} />
+        <div className="mx-auto max-w-7xl px-5 pt-10 pb-32 sm:px-8 sm:pb-48">
+          <h2 className="font-display text-[2.2rem] leading-[1.02] sm:text-[3.6rem]">Also on the shelves</h2>
           <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-14">
             {REST.map((f) => (
               <li key={f.id}>
                 <a href={`/products?q=${encodeURIComponent(f.names![0].name)}`} className="group block">
                   <FoodArt name={f.art!} className="w-full transition-transform group-hover:-rotate-3" />
-                  <span className="mt-3 block font-display text-[clamp(1.1rem,4.7vw,1.6rem)] sm:text-[clamp(1.05rem,2.3vw,1.6rem)] leading-[1.1] text-forest underline-offset-4 group-hover:underline">{f.names![0].name}</span>
+                  <span className="mt-3 block font-display text-[clamp(1.1rem,4.7vw,1.6rem)] sm:text-[clamp(1.05rem,2.3vw,1.6rem)] leading-[1.1] underline-offset-4 group-hover:underline">{f.names![0].name}</span>
                   <span className="block leading-snug">{f.en}</span>
                 </a>
               </li>
@@ -112,7 +113,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-10 px-5 pt-28 sm:px-8 sm:pt-40 md:grid-cols-2">
+      <section className="stratum bg-cream">
+        <Edge fill="var(--color-cream)" />
+        <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-10 px-5 pt-8 sm:px-8 sm:pt-12 md:grid-cols-2">
         <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-t-full border-[7px] border-b-0 border-amber">
           <Image
             src="/photos/store-1.jpg"
@@ -128,6 +131,7 @@ export default function HomePage() {
             <p>If you have never cooked any of this, ask us. If we don&apos;t have what you came for, we&apos;ll tell you.</p>
             <p>What is on the shelf changes, so call first if you are driving far.</p>
           </div>
+        </div>
         </div>
       </section>
     </>

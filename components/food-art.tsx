@@ -57,32 +57,42 @@ const leaves = (
 const FINGER = "M-13 0C-30 62 2 132 72 152L84 147L82 133C38 118 14 66 13 0Z";
 const bananas = (
   <>
-    {[-50, -26, -3, 21].map((a) => (
-      <g key={a} transform={`translate(64 46) rotate(${a}) scale(1.06)`}>
+    {[-56, -39, -22, -5, 12, 28].map((a) => (
+      <g key={a} transform={`translate(76 40) rotate(${a}) scale(1.02)`}>
         <Cut d={FINGER} fill={C.olive}>
           <path d="M0 0C-4 56 24 116 82 141L82 133C38 118 14 66 13 0Z" fill={C.leaf} />
           <path d="M71 152L73 129L82 133L84 147Z" fill={C.ink} />
         </Cut>
       </g>
     ))}
-    <Cut d="M36 62C34 40 36 26 48 14L76 10C90 18 98 28 106 42C92 66 58 78 36 62Z" fill={C.forest} />
-    <path d="M48 14L76 10L82 20L46 25Z" fill={C.sand} />
+    <Cut d="M50 50C50 34 56 24 64 14L88 8C98 14 106 24 110 36C98 56 70 64 50 50Z" fill={C.forest} />
+    <path d="M64 14L88 8L95 17L59 24Z" fill={C.sand} />
   </>
 );
 
-/* Cassava root: rough brown bark, white inside. */
+/* Cassava root: long, straight and barky, one cut through to thick white flesh. */
+const BARK = "M34 28C44 18 60 20 68 32L178 178C188 194 206 206 224 226C200 220 178 214 160 200L30 62C20 50 24 36 34 28Z";
 const root = (
   <>
-    <Cut d="M22 92C40 66 84 50 128 44C166 38 204 32 226 18C222 48 196 76 158 92C118 108 66 122 38 118C22 114 16 104 22 92Z" fill={C.bark} />
-    <Ink d="M62 74C68 82 70 94 68 106M96 60C102 70 104 84 102 98M134 52C140 60 142 72 140 86M172 44C176 50 178 58 176 68" c={C.rust} w={4} />
-    <Cut d="M58 148C82 116 128 110 168 122C196 130 216 146 228 168C206 166 188 178 160 190C122 206 76 212 56 196Z" fill={C.rust} />
-    <Ink d="M112 126C104 140 104 170 114 192M146 126C138 140 138 160 146 184M178 138C174 146 174 156 178 168" c={C.bark} w={4} />
-    <Ink d="M126 152H134M160 148H167M94 134H100M128 176H134" c={C.bark} w={4} />
-    <g transform="rotate(14 58 172)">
-      <ellipse cx="58" cy="172" rx="31" ry="40" fill={C.bark} stroke={C.cream} strokeWidth="6" />
-      <ellipse cx="58" cy="172" rx="25" ry="34" fill={C.sand} />
-      <ellipse cx="58" cy="172" rx="20" ry="28" fill="#fffdf6" />
-      <Ink d="M58 160V184M50 150L52 154M68 192L66 188M46 176L49 175" c={C.tan} w={3} />
+    <g transform="translate(16 -4)">
+      <Cut d={BARK} fill={C.bark}>
+        <path d="M30 62C60 80 120 150 224 226C200 220 178 214 160 200Z" fill={C.ink} opacity=".35" />
+      </Cut>
+      <Ink d="M62 62L76 52M84 92L92 86M98 104L114 92M122 134L132 126M140 152L156 140M78 78L82 75M172 184L182 177" c={C.tan} w={4} />
+      <Cut d="M22 24L42 6L62 22L40 44Z" fill={C.tan} />
+    </g>
+    <g transform="translate(-4 14)">
+      <Cut d="M20 118C28 96 54 88 74 98L150 150C172 166 196 178 214 204C186 202 160 200 138 190L40 160C22 152 14 136 20 118Z" fill={C.rust}>
+        <path d="M40 160C80 160 140 180 214 204C186 202 160 200 138 190Z" fill={C.bark} />
+      </Cut>
+      <Ink d="M98 126L88 140M118 138L112 150M136 152L124 168M156 166L150 176M108 158L104 164M172 180L166 188" c={C.bark} w={5} />
+      <g transform="rotate(-24 48 130)">
+        <ellipse cx="48" cy="130" rx="34" ry="40" fill={C.bark} stroke={C.cream} strokeWidth="6" />
+        <ellipse cx="48" cy="130" rx="29.5" ry="35.5" fill="#d98f86" />
+        <ellipse cx="48" cy="130" rx="25" ry="31" fill="#fffdf6" />
+        <circle cx="48" cy="130" r="3.5" fill={C.tan} />
+        <Ink d="M48 118V112M48 142V148M37 130H32M59 130H64" c={C.sand} w={3} />
+      </g>
     </g>
   </>
 );
@@ -99,10 +109,7 @@ const sack = (
     </Cut>
     <Cut d="M40 80C76 92 164 92 200 80C212 86 212 106 200 112C164 124 76 124 40 112C28 106 28 86 40 80Z" fill={C.sand} />
     <Ink d="M58 98C62 101 65 104 66 108M92 103C95 106 97 109 97 112M130 104C133 107 134 110 134 113M168 101C170 104 171 107 171 110" c={C.tan} w={4} />
-    <g transform="translate(116 170) rotate(-24)">
-      <path d="M-46 4C-40 -14 -14 -18 10 -12C26 -8 40 -4 54 -8C48 8 28 18 4 18C-18 20 -50 18 -46 4Z" fill={C.forest} />
-      <Ink d="M-22 -8C-18 -2 -18 6 -20 12M-2 -10C2 -4 2 6 0 12M20 -6C22 -2 22 4 20 10" c={C.tan} w={4} />
-    </g>
+    <Ink d="M70 130C62 156 60 180 64 204M112 134C110 156 110 176 112 194" c={C.sand} w={5} />
   </>
 );
 
@@ -131,9 +138,11 @@ const beans = (
 function PalmFruit({ x, y, a }: { x: number; y: number; a: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${a})`}>
-      <Cut d="M0 -27C16 -22 21 -4 17 11C13 24 -13 24 -17 11C-21 -4 -16 -22 0 -27Z" fill={C.red} w={5} />
-      <path d="M0 -27C12 -23 18 -13 18.5 -3C8 -9 -8 -9 -18.5 -3C-18 -13 -12 -23 0 -27Z" fill={C.ink} />
-      <Ink d="M8 3C9 8 8 12 5 15" c={C.sun} w={3} />
+      <Cut d="M0 -25C13 -20 19 -4 15 10C11 23 -11 23 -15 10C-19 -4 -13 -20 0 -25Z" fill={C.orange} w={5}>
+        <path d="M0 -25C9 -21 15 -13 16.5 -4C6 2 -6 2 -16.5 -4C-15 -13 -9 -21 0 -25Z" fill={C.red} />
+        <path d="M0 -25C6 -22 10 -17 13 -12C5 -8 -5 -8 -13 -12C-10 -17 -6 -22 0 -25Z" fill={C.plum} />
+      </Cut>
+      <Ink d="M8 6C8 10 7 13 4 15" c={C.sand} w={3} />
     </g>
   );
 }
@@ -146,9 +155,12 @@ const oil = (
       <path d="M118 99C132 96 146 93 158 96V206C158 220 150 228 138 228H112C122 190 124 140 118 99Z" fill={C.orange} />
     </Cut>
     <Ink d="M66 118V178M66 192V196" c={C.cream} w={6} />
-    <PalmFruit x={178} y={156} a={18} />
-    <PalmFruit x={158} y={200} a={-20} />
-    <PalmFruit x={202} y={202} a={10} />
+    <PalmFruit x={186} y={136} a={-8} />
+    <PalmFruit x={168} y={168} a={-26} />
+    <PalmFruit x={208} y={168} a={22} />
+    <PalmFruit x={150} y={206} a={-40} />
+    <PalmFruit x={226} y={204} a={38} />
+    <PalmFruit x={188} y={204} a={2} />
   </>
 );
 
@@ -167,26 +179,32 @@ const sambusa = (
   </>
 );
 
-/* Mandazi: puffed pillows of fried dough on a plate. */
-function Dough({ t, fill, side }: { t: string; fill: string; side: string }) {
+/* Mandazi: puffed triangles of fried dough with a pale seam, one torn open. */
+const PUFF = "M-10 -44C-2 -52 10 -51 17 -42C32 -26 46 -8 55 10C62 26 54 38 38 39C14 43 -14 43 -38 39C-55 38 -62 25 -54 10C-44 -10 -28 -28 -10 -44Z";
+function Puff({ t }: { t: string }) {
   return (
     <g transform={t}>
-      <Cut d="M-46 28C-58 22 -58 8 -48 -4L-14 -40C-4 -50 8 -50 17 -40L50 -4C60 8 58 22 46 28C18 38 -18 38 -46 28Z" fill={side} />
-      <path d="M-44 14C-52 8 -46 0 -40 -6L-12 -35C-4 -43 7 -43 15 -35L42 -6C50 2 52 8 44 14C18 24 -18 24 -44 14Z" fill={fill} />
-      <Ink d="M-20 -14C-14 -22 -8 -27 -2 -30" c={C.sand} w={6} />
+      <Cut d={PUFF} fill={C.sand}>
+        <path d="M-10 -44C-2 -52 10 -51 17 -42C32 -26 46 -8 55 10C50 21 42 25 34 25C12 29 -12 29 -34 25C-44 24 -52 20 -54 10C-44 -10 -28 -28 -10 -44Z" fill={C.tan} />
+        <path d="M-6 -44C2 -50 10 -48 15 -41C28 -26 38 -12 45 2C48 12 40 17 30 17C10 20 -8 20 -28 17C-40 16 -46 10 -42 1C-34 -14 -20 -32 -6 -44Z" fill={C.rust} opacity=".4" />
+      </Cut>
     </g>
   );
 }
 const mandazi = (
   <>
-    <Cut d="M10 178H230C224 208 190 226 120 226C50 226 16 208 10 178Z" fill={C.forest}><path d="M230 178C224 208 190 226 120 226C160 216 180 200 186 178Z" fill={C.ink} /></Cut>
-    <Dough t="translate(62 148)" fill={C.orange} side={C.rust} />
-    <Dough t="translate(178 148)" fill={C.orange} side={C.rust} />
-    <Dough t="translate(120 78) scale(1.08)" fill={C.orange} side={C.rust} />
-    <g transform="translate(120 154)">
-      <Cut d="M-44 30C-54 20 -46 2 -34 -8C-26 -22 -10 -20 -2 -26C10 -22 24 -20 32 -8C46 2 54 20 44 30C18 38 -18 38 -44 30Z" fill={C.sand} />
-      <path d="M-46 18C-20 28 20 28 46 18C50 24 48 28 44 30C18 38 -18 38 -44 30C-48 28 -50 24 -46 18Z" fill={C.rust} />
-      <Ink d="M-22 2L-20 4M-4 -8L-1 -7M14 0L18 2M-8 10L-4 11M28 10L30 10M-32 12L-30 13" c={C.tan} w={8} />
+    <Cut d="M8 184H232C226 210 190 226 120 226C50 226 14 210 8 184Z" fill={C.forest}>
+      <path d="M232 184C226 210 190 226 120 226C160 216 180 204 186 184Z" fill={C.ink} />
+    </Cut>
+    <Puff t="translate(122 62) rotate(8) scale(1.05)" />
+    <Puff t="translate(66 142) rotate(-7) scale(1.05)" />
+    <g transform="translate(174 144) rotate(6) scale(1.05)">
+      <Cut d={PUFF} fill={C.tan} />
+      <Cut d="M-34 -14C-24 -10 -22 -20 -12 -16C-2 -12 2 -22 12 -16C20 -12 28 -18 34 -12C46 0 58 14 55 27C52 38 44 39 38 39C14 43 -14 43 -38 39C-52 38 -60 28 -55 12C-50 0 -42 -10 -34 -14Z" fill={C.sand} w={4} />
+      <g fill={C.tan}>
+        <ellipse cx="-30" cy="8" rx="9" ry="6" /><ellipse cx="-6" cy="4" rx="7" ry="9" /><ellipse cx="20" cy="4" rx="10" ry="6" /><ellipse cx="38" cy="18" rx="6" ry="7" />
+        <ellipse cx="6" cy="24" rx="11" ry="6" /><ellipse cx="-20" cy="26" rx="8" ry="5" /><ellipse cx="-42" cy="24" rx="4" ry="5" /><circle cx="26" cy="29" r="4" />
+      </g>
     </g>
   </>
 );
