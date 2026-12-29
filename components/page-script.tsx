@@ -57,6 +57,12 @@ function page(read: typeof storeState, c: Setup) {
     if (code && code !== "en" && link(code)) location.replace(link(code)!.href);
   }
 
+  // The opened list of languages rises to the top, so that all eleven show
+  document.addEventListener("toggle", (e) => {
+    const box = e.target as HTMLDetailsElement;
+    if (box.open) box.scrollIntoView();
+  }, true);
+
   document.addEventListener("click", (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>("a[data-language], a[data-back], a.food, a.row");
     if (!a || e.metaKey || e.ctrlKey) return;

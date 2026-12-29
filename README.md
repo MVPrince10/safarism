@@ -1,5 +1,5 @@
 # safarism
 
-Safari Supermarket — local grocery & specialty imports, Grand Rapids MI. Live at [safarism.com](https://safarism.com).
+The website of Safari Supermarket, an African and international grocery at 1324 Burton St SE, Grand Rapids, MI. Live at [safarism.com](https://safarism.com), in eleven languages.
 
-Next.js 15 brochure site (home + contact), deployed via AWS Amplify on push to `main`. Store facts live in `lib/site.ts`. See `AGENTS.md`.
+Next.js 15, prerendered, deployed by AWS Amplify on a push to `main`. Store facts live in `lib/site.ts`, every word in `lib/words.json`. See `AGENTS.md`.

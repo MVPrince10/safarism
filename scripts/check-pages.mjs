@@ -238,7 +238,7 @@ async function plain() {
   const stops = [];
   for (let i = 0; i < 70; i++) {
     await page.keyboard.press(engine === "webkit" ? "Alt+Tab" : "Tab"); // Safari steps over links without Option
-    await page.waitForTimeout(30);
+    await page.waitForFunction(() => { const r = document.activeElement.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }, null, { timeout: 1000 }).catch(() => {});
     const s = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { name: (e.getAttribute("aria-label") || e.innerText || e.id).trim().slice(0, 24), seen: r.bottom > 0 && r.top < innerHeight && r.width > 0, ring: getComputedStyle(e).outlineStyle !== "none" }; });
     if (!s) break;
     if (!s.seen || !s.ring) fail(`keyboard: ${JSON.stringify(s)}`);
