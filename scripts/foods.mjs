@@ -1,5 +1,5 @@
 // Sizes the food paintings for the site: node scripts/foods.mjs <folder of <food id>.webp>
-// Writes public/foods/<id>-400.webp and -800.webp, and lib/pictures.json with each width and height.
+// Writes public/foods/<id>-400.webp, -600.webp and -800.webp, and lib/pictures.json with each width and height.
 // A food without a painting gets a plain card, so run this again whenever new ones arrive.
 import fs from "node:fs";
 import path from "node:path";
@@ -16,7 +16,7 @@ for (const name of fs.readdirSync(from).filter((n) => n.endsWith(".webp"))) {
   if (!words.foods[id]) throw new Error(`${name}: no food has this id`);
   const input = path.join(from, name);
   const { width, height } = await sharp(input).metadata();
-  await sharp(input).resize({ width: 400 }).webp({ quality: 80, alphaQuality: 90, effort: 6 }).toFile(`public/foods/${id}-400.webp`);
+  for (const w of [400, 600]) await sharp(input).resize({ width: w }).webp({ quality: 76, alphaQuality: 85, effort: 6 }).toFile(`public/foods/${id}-${w}.webp`);
   fs.copyFileSync(input, `public/foods/${id}-800.webp`);
   if (width !== 800) await sharp(input).resize({ width: 800 }).webp({ quality: 82, effort: 6 }).toFile(`public/foods/${id}-800.webp`);
   pictures[id] = [800, Math.round((height * 800) / width)];

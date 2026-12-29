@@ -33,7 +33,7 @@ async function tab({ w = 390, h = 844, at = OPEN, ...rest } = {}) {
 }
 
 /** What is wrong with the page as it stands: runs in the browser. */
-const look = () => {
+const look = (big) => {
   const out = [];
   const W = document.documentElement.clientWidth;
   if (document.documentElement.scrollWidth > W || innerWidth > W + 20) out.push(`sideways ${document.documentElement.scrollWidth} > ${W}`);
@@ -50,6 +50,12 @@ const look = () => {
     if (parseFloat(s.fontSize) < 17.9) out.push(`small ${s.fontSize} "${text(e)}"`);
     if (r.left < -1 || r.right > W + 1) out.push(`off screen "${text(e)}"`);
     if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth && s.display !== "inline") out.push(`clipped "${text(e)}"`);
+    if (!big) for (const n of e.childNodes) if (n.nodeType === 3) for (const m of n.data.matchAll(/[^\s\-/]+/g)) { // a word cut in two
+      const range = document.createRange();
+      range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+      const tops = [...range.getClientRects()].map((x) => x.top);
+      if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 8) out.push(`broken word "${m[0]}"`);
+    }
     const box = e.closest(".press, .plate, .strip, .days div");
     if (box && box !== e) {
       const b = box.getBoundingClientRect();
@@ -121,7 +127,7 @@ async function sizes(w, h, big) {
   for (const lang of langs) for (const p of ["", "products", "contact", "products/cassava-leaves", "products/cooking-oil", "products/juice"]) {
     await visit(page, site(lang, p));
     if (big) await page.addStyleTag({ content: "html{font-size:225%!important}" });
-    for (const m of await page.evaluate(look)) fail(`${w}${big ? " at 200%" : ""} ${site(lang, p)} ${m}`);
+    for (const m of await page.evaluate(look, big)) fail(`${w}${big ? " at 200%" : ""} ${site(lang, p)} ${m}`);
   }
   await page.context().close();
 }
@@ -231,7 +237,8 @@ async function plain() {
   await visit(page, "/");
   const stops = [];
   for (let i = 0; i < 70; i++) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(engine === "webkit" ? "Alt+Tab" : "Tab"); // Safari steps over links without Option
+    await page.waitForTimeout(30);
     const s = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); return { name: (e.getAttribute("aria-label") || e.innerText || e.id).trim().slice(0, 24), seen: r.bottom > 0 && r.top < innerHeight && r.width > 0, ring: getComputedStyle(e).outlineStyle !== "none" }; });
     if (!s) break;
     if (!s.seen || !s.ring) fail(`keyboard: ${JSON.stringify(s)}`);

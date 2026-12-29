@@ -28,7 +28,7 @@ export default function ProductsPage({ lang }: { lang: Lang }) {
               <div className="strip"><h2>{t(lang, `aisle_${a}`)}</h2></div>
               <div className="foods shelf">
                 {foods.filter((f) => f.aisle === a).sort((x, y) => Number(!picture(x)) - Number(!picture(y))).map((f) => (
-                  <FoodCard key={f.id} food={f} lang={lang} sizes="(min-width: 1080px) 270px, (min-width: 720px) 30vw, 46vw" />
+                  <FoodCard key={f.id} food={f} lang={lang} sizes="(min-width: 1080px) 270px, (min-width: 720px) 30vw, 28vw" />
                 ))}
               </div>
             </section>

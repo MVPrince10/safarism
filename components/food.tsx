@@ -9,7 +9,7 @@ export function Picture({ food, sizes, eager }: { food: Food; sizes: string; eag
   if (!size) return null;
   const src = `/foods/${food.id}`;
   return (
-    <img src={`${src}-400.webp`} srcSet={`${src}-400.webp 400w, ${src}-800.webp 800w`} sizes={sizes} width={size[0]} height={size[1]}
+    <img src={`${src}-400.webp`} srcSet={`${src}-400.webp 400w, ${src}-600.webp 600w, ${src}-800.webp 800w`} sizes={sizes} width={size[0]} height={size[1]}
       alt="" loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : "auto"} />
   );
 }
@@ -34,5 +34,6 @@ export function placed({ phone, wide, tilt, up }: (typeof table)[number]) {
   } as React.CSSProperties;
 }
 
+// For phones it says six tenths of the truth: two dots per pixel are sharp enough on a phone with three, and cost half as much to load.
 export const placedSizes = ({ phone, wide }: (typeof table)[number]) =>
-  `(min-width: 1280px) ${Math.round((1230 * wide[1] * wide[2]) / 1200)}px, (min-width: 720px) ${Math.round((96 * wide[1] * wide[2]) / 1200)}vw, ${Math.round((95 * phone[1] * phone[2]) / 1200)}vw`;
+  `(min-width: 1280px) ${Math.round((1230 * wide[1] * wide[2]) / 1200)}px, (min-width: 720px) ${Math.round((96 * wide[1] * wide[2]) / 1200)}vw, ${Math.round((57 * phone[1] * phone[2]) / 1200)}vw`;

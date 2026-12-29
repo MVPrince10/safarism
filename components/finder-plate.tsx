@@ -29,7 +29,7 @@ export function FindStrip({ lang, title, as: Title = "h2" }: { lang: Lang; title
   return (
     <div className="strip-row">
       <div className="strip"><Title>{t(lang, title)}</Title><p>{t(lang, "tap_picture")}</p></div>
-      <a className="press type" href="#find"><Icon name="find" /><span>{t(lang, "find_it")}</span></a>
+      <a className="press type" href="#find"><Icon name="find" /><span>{t(lang, "type_any")}</span></a>
     </div>
   );
 }

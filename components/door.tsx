@@ -15,7 +15,7 @@ export function DoorSign({ lang }: { lang: Lang }) {
         <Icon name="clock" className="unsure" /><Icon name="open" className="sun" /><Icon name="shut" className="moon" />
         <p className="line" id="line" suppressHydrationWarning>{latest ? t(lang, "open_daily", { time: clockTime(lang, latest) }) : t(lang, "hours")}</p>
       </div>
-      <div className={t(lang, "hours").length > 9 ? "here long" : "here"}>
+      <div className={t(lang, "hours").length > 9 || t(lang, "ebt").length > 24 ? "here long" : "here"}>
         <div>
           <p className="where">{site.address.street}<span>{site.address.city}, {site.address.state} {site.address.zip}</span></p>
           <p className="ebt">{t(lang, "ebt")}</p>
