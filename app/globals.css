@@ -90,6 +90,8 @@ p { text-wrap: pretty; }
 .scene-page .sun { --d: clamp(70px, 11vw, 150px); --ground: 112px; --rise: 26px; left: calc(91% + 2% * var(--p)); }
 @media (min-width: 1024px) { .scene-page .sun { --ground: 34%; --rise: 22%; left: calc(62% + 27% * var(--p)); } }
 html[data-phase="night"] .sun { --p: 0.7; --h: 1; background: var(--sky); box-shadow: none; }
+@media (max-width: 767px) { html[data-phase="night"] .scene-home { --foot: 273px; } } /* the closed line takes two rows */
+@media (min-width: 640px) and (max-width: 767px) { html[data-phase="night"] .scene-home { --foot: 319px; } }
 .moon, .stars { display: none; } /* night only */
 html[data-phase="night"] :is(.moon, .stars) { display: block; }
 html[data-phase="night"] .scene .birds { display: none; }
