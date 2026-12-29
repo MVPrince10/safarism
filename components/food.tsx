@@ -25,11 +25,15 @@ export function FoodCard({ food, lang, sizes, eager, style }: { food: Food; lang
   );
 }
 
+// A picture wider than its place grows towards the middle of the table, never over the edge
+const side = ([col, span]: (typeof table)[number]["phone"]) => (col === 1 ? "flex-start" : col + span === 13 ? "flex-end" : "center");
+
 /** Where one food lies on the home page's table. The numbers are in lib/table.ts. */
 export function placed({ phone, wide, tilt, up }: (typeof table)[number]) {
   return {
     "--p": `${phone[0]} / span ${phone[1]}`, "--pw": `${phone[2]}%`, "--pu": `${phone[3]}rem`,
     "--d": `${wide[0]} / span ${wide[1]}`, "--dw": `${wide[2]}%`, "--du": `${wide[3]}rem`,
+    "--ps": side(phone), "--ds": side(wide),
     "--tilt": `${tilt}deg`, "--up": `${up}rem`,
   } as React.CSSProperties;
 }

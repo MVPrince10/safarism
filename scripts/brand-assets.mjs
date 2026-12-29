@@ -40,8 +40,8 @@ async function og(out) {
       { input: await sharp("public/table/planks.webp").extract({ left: 0, top: 200, width: W, height: H - TOP }).toBuffer(), left: 0, top: TOP },
       { input: { create: { width: W, height: 5, channels: 3, background: "#2a1c10" } }, left: 0, top: TOP - 5 },
       ...sign,
-      await at("public/table/mark.webp", 268, 230, 66),
-      await at("public/table/letters.webp", 376, 580, 66),
+      { ...(await at("public/table/mark.webp", 268, 230, 66)), blend: "multiply" }, // their white lets the plate through
+      { ...(await at("public/table/letters.webp", 376, 580, 66)), blend: "multiply" },
       await at("public/foods/cassava-leaves-800.webp", 300, 10, 318),
       await at("public/foods/beans-800.webp", 420, 740, 390),
       await at("public/foods/green-bananas-800.webp", 390, 320, 312),
