@@ -1,39 +1,39 @@
 import Link from "next/link";
-import Wordmark from "@/components/wordmark";
-import { site, addressLine } from "@/lib/site";
+import { site } from "@/lib/site";
+import Edge from "./edge";
+import Hours from "./hours";
+import { StoreStatus } from "./store-clock";
 
+/** The last hill on every page: hours, address, phone. */
 export default function Footer() {
   return (
-    <footer className="border-t border-line mt-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 grid gap-10 sm:grid-cols-[auto_1fr_auto] sm:items-start">
-        <div className="space-y-4">
-          <Wordmark size="sm" />
-          <p className="text-sm text-ink-muted max-w-[30ch]">
-            Family-run grocer with specialty imports on Burton St SE.
-          </p>
+    <footer id="visit" className="relative mt-40 bg-forest-deep text-cream sm:mt-52">
+      <Edge fill="var(--color-forest-deep)" />
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-8 pb-14 sm:px-8 md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className="font-display text-[2rem] leading-[1.05] lg:text-[2.8rem]"><StoreStatus /></h2>
+          <div className="mt-7"><Hours /></div>
         </div>
-
-        <address className="not-italic text-[15px] leading-relaxed sm:justify-self-center sm:text-center">
-          <p className="font-medium text-ink">{site.legalName}</p>
-          <p className="text-ink-soft">{addressLine}</p>
-          <p className="text-ink-soft">
-            <a href={site.phoneHref} className="hover:text-forest tabular-nums">{site.phone}</a>
-            <span aria-hidden className="mx-2 text-line">|</span>
-            <a href={`mailto:${site.email}`} className="hover:text-forest">{site.email}</a>
-          </p>
-        </address>
-
-        <div className="text-[15px] sm:text-right space-y-1.5">
-          <p>
-            <Link href="/#visit" className="text-ink-soft hover:text-forest">Hours</Link>
-            <span aria-hidden className="mx-2 text-line">|</span>
-            <Link href="/products" className="text-ink-soft hover:text-forest">Products</Link>
-            <span aria-hidden className="mx-2 text-line">|</span>
-            <Link href="/contact" className="text-ink-soft hover:text-forest">Contact</Link>
-          </p>
-          <p className="text-ink-muted">EBT/SNAP accepted.</p>
-          <p className="text-ink-muted">© {new Date().getFullYear()} {site.legalName}</p>
+        <div className="md:pt-2">
+          <address className="font-display text-[1.45rem] leading-snug not-italic lg:text-[1.8rem]">
+            {site.address.street}
+            <br />
+            {site.address.city}, {site.address.state} {site.address.zip}
+          </address>
+          <p className="mt-4 text-lg">EBT/SNAP accepted in the store.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sun paper">Directions</a>
+            <a href={site.phoneHref} className="btn paper tabular-nums">{site.phone}</a>
+          </div>
         </div>
+      </div>
+      <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-2 px-5 pb-10 text-base sm:px-8">
+        <nav aria-label="Footer" className="flex gap-6">
+          <Link href="/" className="py-1 underline-offset-4 hover:underline">Home</Link>
+          <Link href="/products" className="py-1 underline-offset-4 hover:underline">Find a food</Link>
+          <Link href="/contact" className="py-1 underline-offset-4 hover:underline">Contact</Link>
+        </nav>
+        <p className="py-1">© {new Date().getFullYear()} {site.legalName}</p>
       </div>
     </footer>
   );

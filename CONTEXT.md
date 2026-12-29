@@ -2,7 +2,7 @@
 
 ## Current state
 
-The brochure site is live at **safarism.com**. Amplify app `d19tdnpxsxl0d8` builds `main`; the apex serves directly and `www` redirects to it. Store facts live in `lib/site.ts`.
+The site is live at **safarism.com**. Amplify app `d19tdnpxsxl0d8` builds `main`; the apex serves directly and `www` redirects to it. Store facts live in `lib/site.ts`, foods in `lib/foods.ts`. The cut-paper rebuild (a702) is on branch `a702-cut-paper-site` and goes live when it is merged to `main`.
 
 The shared Formspree endpoint is intentional. Prince wants Safari enquiries in his inbox. Do not propose a Safari-specific form or route submissions to Antoinette.
 

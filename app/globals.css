@@ -1,45 +1,133 @@
 @import "tailwindcss";
 
 /*
-  Palette — every value is sampled from the Safari Supermarket mark
-  (public/brand/mark.png): the sun, the tree and hills, the far ridge, the
-  outline. Amber is an accent (rules, marks), never body text on cream.
+  Palette: sampled from the logo (public/brand/mark.png).
+  The --sky… variables below change with the store's clock; see lib/clock.ts.
 */
 @theme {
-  /* type — Outfit for headings/wordmark (geometric caps like the lockup), Source Sans 3 for reading */
-  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bowlby), "Arial Black", system-ui, sans-serif;
   --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #fbf6ea;        /* page ground — the mark's pale outline stroke */
-  --color-cream-deep: #f3ead6;   /* alternate band / hover on cream */
-  --color-line: #e3d8be;         /* hairlines and borders on cream */
-  --color-white: #ffffff;        /* form fields */
-
-  --color-ink: #1f2419;          /* body text — near-black pulled toward the tree green */
-  --color-ink-soft: #4a5240;     /* secondary text */
-  --color-ink-muted: #6b7260;    /* captions, meta (4.9:1 on cream) */
-
-  --color-forest: #2f4a1f;       /* tree/foreground hill — primary, headings, buttons */
-  --color-forest-deep: #1f3a18;  /* darkest hill — dark band, button hover */
-  --color-olive: #6e8b2e;        /* lit hillside — sparing secondary accent */
-  --color-rust: #8b4a1c;         /* far ridge / "SUPERMARKET" in the lockup — labels */
-  --color-sun: #f2a93b;          /* sun disc — accent rules */
-  --color-sun-deep: #e9a23b;     /* sun rim */
-  --color-cream-on-dark: #f6efdd; /* text on forest-deep */
-  --color-cream-on-dark-soft: #cfd3bd; /* secondary text on forest-deep */
+  --color-cream: #fbf6ea;      /* paper, and every cut line */
+  --color-cream-deep: #f3e8cf;
+  --color-ink: #1b2714;        /* body text on light paper */
+  --color-ink-soft: #465039;
+  --color-forest: #2f4a1f;
+  --color-forest-deep: #1f3a18; /* front hill, footer */
+  --color-leaf: #8aa544;
+  --color-rust: #8b4a1c;
+  --color-sun: #f2a93b;
+  --color-amber: #fdbe57;      /* the logo's sky */
 }
 
-html {
-  scroll-behavior: smooth;
+:root {
+  --cut: 7px;
+  --sky: #fdbe57;
+  --halo: #fecb77;
+  --sun: #f59f28;
+  --ridge: #8b4a1c;
+  --ridge-far: #a35a24;
+  --hill: #6e8b2e;
+  --front: #1f3a18;
+  --line: #fbf6ea;
+  --on-sky: #16280f;
+  /* 0 at opening, 1 at closing; --h is the sun's height, 0 to 1. */
+  --p: 0.5;
+  --h: 1;
+}
+html[data-phase="morning"] {
+  --sky: #fcdca8; --halo: #fdebc9; --sun: #f7ab37; --ridge: #a5622f; --ridge-far: #c07f45; --hill: #8aa544;
+}
+html[data-phase="dusk"] {
+  --sky: #ee8136; --halo: #f59a4b; --sun: #cf3f1a; --ridge: #6a2f14; --ridge-far: #87401b; --hill: #4c6420; --front: #1a3014;
+}
+html[data-phase="night"] {
+  --sky: #14292d; --halo: #1c363a; --sun: #fbf0cf; --ridge: #3a2a22; --ridge-far: #4b382c; --hill: #2f4420; --front: #13240f; --line: #d8d0b6; --on-sky: #fbf6ea;
 }
 
-/* Reading rhythm: body copy is Source Sans 3; slightly larger default. */
-body {
-  font-feature-settings: "kern", "liga";
-}
+html { background: var(--color-cream); scroll-padding-top: 1rem; }
+body { overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-cream); }
 
-/* Headings get the display face and tighter tracking by default. */
-h1, h2, h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.015em;
+/* ---------- scene ---------- */
+.scene { position: relative; isolation: isolate; overflow: hidden; background: var(--sky); color: var(--on-sky); display: flex; flex-direction: column; transition: background-color 1.2s; }
+.scene-home { min-height: max(100svh, 600px); }
+.scene-page { min-height: 420px; }
+.scene-art { position: absolute; inset: 0; z-index: -1; }
+.piece { stroke: var(--line); stroke-width: var(--cut); stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill 1.2s; }
+
+.sun {
+  --d: clamp(118px, 17vw, 230px);
+  position: absolute; width: var(--d); height: var(--d); border-radius: 50%;
+  left: calc(14% + 72% * var(--p)); bottom: calc(var(--ground) + var(--rise) * var(--h));
+  margin-left: calc(var(--d) / -2);
+  background: var(--sun);
+  box-shadow: 0 0 0 var(--cut) var(--line), 0 0 0 calc(var(--d) * 0.42) var(--halo);
+  transition: background-color 1.2s;
+}
+.scene-home .sun { --ground: 50%; --rise: 7%; }
+@media (min-width: 768px) { .scene-home .sun { --ground: 36%; --rise: 22%; } }
+.scene-page .sun { --d: clamp(84px, 11vw, 150px); --ground: 118px; --rise: 34px; left: calc(72% + 14% * var(--p)); }
+@media (min-width: 768px) { .scene-page .sun { --ground: 34%; --rise: 22%; left: calc(62% + 27% * var(--p)); } }
+html[data-phase="night"] .sun { left: 76%; bottom: 55%; background: transparent; box-shadow: none; }
+.moon, .stars { display: none; } /* night only */
+html[data-phase="night"] :is(.moon, .stars) { display: block; }
+html[data-phase="night"] .scene .birds { display: none; }
+
+html[data-phase="night"] .scene-page .sun { bottom: calc(var(--hills) + 8px); left: 86%; }
+@media (min-width: 768px) { html[data-phase="night"] .scene-home .sun { left: 63%; bottom: 60%; } html[data-phase="night"] .scene-page .sun { bottom: 46%; left: 80%; } }
+/* Stars keep to the part of the sky that holds no words. */
+.stars { position: absolute; left: 0; top: 235px; width: 100%; height: 30%; }
+.scene-page .stars { top: 0; left: auto; right: 0; width: 26%; height: 100%; }
+@media (max-width: 767px) { html[data-phase="night"] .scene-page .stars { display: none; } }
+@media (min-width: 768px) { .stars, .scene-page .stars { left: 52%; top: 84px; width: 48%; height: 70%; } }
+
+.hills { position: absolute; left: 0; bottom: 100%; width: 100%; height: clamp(150px, 82svh - 355px, 480px); }
+.scene-page { --hills: clamp(170px, 16vw, 240px); }
+.scene-page .hills { height: var(--hills); }
+.page-ground { position: relative; height: 0; margin-top: calc(var(--hills) - 4px); }
+.birds { position: absolute; right: 8%; top: 32%; width: clamp(84px, 10vw, 150px); fill: var(--on-sky); }
+.scene-page .birds { display: none; }
+@media (min-width: 768px) { .birds { top: 17%; right: 14%; } .scene-page .birds { display: block; right: 38%; top: 24%; width: 96px; } }
+
+.front { position: relative; background: var(--front); color: var(--color-cream); transition: background-color 1.2s; }
+.edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: var(--edge-h, clamp(46px, 7vw, 110px)); overflow: visible; }
+.tree { position: absolute; width: clamp(290px, 42vw, 640px); right: clamp(-74px, -2vw, 0px); bottom: calc(100% - 26px); overflow: visible; }
+.tree-under { clip-path: inset(-20px -20px 34px -20px); }
+.tree-line { stroke: var(--line); stroke-width: calc(var(--cut) * 2); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+/* ---------- paper buttons ---------- */
+.paper { border-radius: 17px 12px 19px 11px / 12px 18px 11px 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 56px; padding: 0.5rem 1.5rem; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.1; color: var(--color-ink); background: var(--color-cream); transition: transform 0.15s, background-color 0.15s; }
+.btn:hover { background: #fff; transform: rotate(-1deg); }
+.btn-sun { background: var(--color-sun); }
+.btn-sun:hover { background: var(--color-amber); }
+
+/* ---------- strata: each food sits on its own hill ---------- */
+.stratum { position: relative; }
+.names { container-type: inline-size; }
+.stratum > .edge, footer > .edge, dialog .edge { --line: var(--color-cream); }
+.fit.tail { padding-bottom: 0.13em; } /* room for g, y and p */
+.fit { display: block; font-family: var(--font-display); line-height: 0.98; font-size: calc(98cqw / var(--em)); }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @keyframes rise { from { transform: translateY(var(--from, 60px)); } }
+  @keyframes glide { 50% { transform: translate(-22px, 9px); } }
+  @keyframes twinkle { 50% { opacity: 0.35; } }
+  .sun { animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; --from: 140px; }
+  .scene .hills { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; --from: 50px; }
+  .birds { animation: glide 14s ease-in-out infinite; }
+  .stars .t { animation: twinkle 5s ease-in-out infinite; }
+  .stars .t + .t { animation-delay: -2.5s; }
+  @supports (animation-timeline: view()) {
+    @keyframes settle { from { transform: translateY(46px) rotate(-7deg) scale(0.92); } }
+    .settle { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; }
 }

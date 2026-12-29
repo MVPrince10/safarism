@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 type FormStatus = "idle" | "sending" | "success" | "error";
 
 const inputClass =
-  "w-full rounded-[3px] border border-line bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/20 transition-colors";
+  "paper w-full border-[3px] border-forest bg-white px-4 py-3 text-lg text-ink placeholder:text-[#6b7260]";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -41,9 +41,9 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-[4px] border border-line bg-white p-8">
-        <p className="font-display font-semibold text-forest text-lg">Message sent.</p>
-        <p className="mt-1 text-ink-soft">Thanks. We&apos;ll get back to you within a day.</p>
+      <div role="status" className="paper bg-amber p-7">
+        <p className="font-display text-2xl">Message sent.</p>
+        <p className="mt-1">Thank you. We&apos;ll write back by email.</p>
       </div>
     );
   }
@@ -51,22 +51,22 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label htmlFor="name" className="block text-[15px] font-medium text-ink mb-1.5">Name</label>
-        <input id="name" name="name" type="text" required className={inputClass} placeholder="Your name" />
+        <label htmlFor="name" className="block mb-1.5 font-semibold">Name</label>
+        <input id="name" name="name" type="text" autoComplete="name" required className={inputClass} placeholder="Your name" />
       </div>
       <div>
-        <label htmlFor="email" className="block text-[15px] font-medium text-ink mb-1.5">Email</label>
-        <input id="email" name="email" type="email" required className={inputClass} placeholder="you@example.com" />
+        <label htmlFor="email" className="block mb-1.5 font-semibold">Email</label>
+        <input id="email" name="email" type="email" autoComplete="email" required className={inputClass} placeholder="you@example.com" />
       </div>
       <div>
-        <label htmlFor="message" className="block text-[15px] font-medium text-ink mb-1.5">Message</label>
-        <textarea id="message" name="message" required rows={5} className={`${inputClass} resize-none`} placeholder="Looking for something specific? Ask us." />
+        <label htmlFor="message" className="block mb-1.5 font-semibold">Message</label>
+        <textarea id="message" name="message" required rows={5} className={`${inputClass} resize-none`} placeholder="What are you looking for?" />
       </div>
-      {status === "error" && <p className="text-[15px] text-rust">{errorMessage}</p>}
+      {status === "error" && <p role="alert" className="font-semibold text-rust">{errorMessage}</p>}
       <button
         type="submit"
         disabled={status === "sending"}
-        className="rounded-[3px] bg-forest text-cream px-6 py-3 text-[15px] font-semibold hover:bg-forest-deep disabled:opacity-50 transition-colors"
+        className="btn btn-sun paper disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>

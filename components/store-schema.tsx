@@ -1,6 +1,7 @@
+import { aisles } from "@/lib/foods";
 import { site } from "@/lib/site";
 
-/** schema.org GroceryStore for search engines and maps. Every fact comes from lib/site.ts. */
+/** schema.org GroceryStore for search engines and maps. Every fact comes from lib/site.ts and lib/foods.ts. */
 export default function StoreSchema() {
   const data = {
     "@context": "https://schema.org",
@@ -11,8 +12,7 @@ export default function StoreSchema() {
     description: site.description,
     url: site.url,
     telephone: "+1-" + site.phone,
-    email: site.email,
-    image: [`${site.url}/photos/store-1.jpg`, `${site.url}/photos/store-2.jpg`, `${site.url}/photos/store-3.jpg`],
+    image: `${site.url}/photos/store-1.jpg`,
     logo: `${site.url}/brand/mark.png`,
     priceRange: "$",
     paymentAccepted: "Cash, Credit Card, Debit Card, EBT, SNAP",
@@ -30,7 +30,7 @@ export default function StoreSchema() {
     areaServed: { "@type": "City", name: "Grand Rapids" },
     openingHoursSpecification: site.hours.map((h) => ({
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.schemaDays,
+      dayOfWeek: h.weekdays,
       opens: h.opens,
       closes: h.closes,
     })),
@@ -38,7 +38,7 @@ export default function StoreSchema() {
       "@type": "OfferCatalog",
       name: "What we carry",
       url: `${site.url}/products`,
-      itemListElement: site.carry.map((c) => ({ "@type": "OfferCatalog", name: c.name })),
+      itemListElement: aisles.map((name) => ({ "@type": "OfferCatalog", name })),
     },
   };
   // "<" is escaped so no item name can close the script tag.

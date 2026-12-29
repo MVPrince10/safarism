@@ -1,43 +1,44 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact-form";
-import StoreInfo from "@/components/store-info";
-import { site } from "@/lib/site";
+import Scene from "@/components/scene";
+import { StoreStatus } from "@/components/store-clock";
+import { site, addressLine } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description:
-    "Get in touch with Safari Supermarket in Grand Rapids, MI: questions about specialty imports, stock checks, hours and directions.",
+  description: `Call or write to ${site.name}, ${addressLine}. Ask what is in stock, check the hours and get directions.`,
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-12 sm:pt-20">
-      <div className="max-w-2xl">
-        <p className="font-display text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-rust">
-          Contact
-        </p>
-        <h1 className="mt-4 font-display font-semibold text-forest text-[2.4rem] sm:text-[3rem] leading-[1.06]">
-          Ask us anything about the store.
-        </h1>
-        <p className="mt-5 text-lg text-ink-soft leading-relaxed max-w-[52ch]">
-          Looking for a particular import, or want to check if something is in
-          stock? Send a note and we&apos;ll reply within a day, or call{" "}
-          <a href={site.phoneHref} className="text-forest font-medium underline underline-offset-4 decoration-1 tabular-nums">
-            {site.phone}
-          </a>{" "}
-          during opening hours.
-        </p>
-      </div>
-
-      <div className="mt-12 sm:mt-16 grid gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-20">
-        <div className="max-w-xl">
-          <ContactForm />
+    <>
+      <Scene>
+        <h1 className="mt-10 max-w-[14ch] font-display text-[2.6rem] leading-[1] sm:mt-14 sm:text-[4.4rem]">Ask what is in today</h1>
+        <p className="mt-4 text-xl leading-snug font-semibold"><StoreStatus /></p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={site.phoneHref} className="btn paper tabular-nums">Call {site.phone}</a>
+          <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-sun paper">Directions</a>
         </div>
-        <aside className="lg:border-l lg:border-line lg:pl-14">
-          <StoreInfo tone="light" layout="stack" />
-        </aside>
+      </Scene>
+      <div className="mx-auto grid max-w-7xl gap-x-20 gap-y-16 px-5 pt-10 sm:px-8 md:grid-cols-2">
+        <section>
+          <h2 className="font-display text-[1.9rem] leading-[1.05] text-forest sm:text-[2.6rem]">Write to us</h2>
+          <p className="mt-3 mb-7 max-w-[44ch]">For something you need today, call. For anything else, leave a note and we&apos;ll write back.</p>
+          <ContactForm />
+        </section>
+        <section>
+          <h2 className="font-display text-[1.9rem] leading-[1.05] text-forest sm:text-[2.6rem]">Find us</h2>
+          <p className="mt-3 mb-7">{addressLine}</p>
+          <iframe
+            title={`Map: ${site.name}, ${site.address.street}`}
+            src={site.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="paper block h-[430px] w-full bg-cream-deep"
+          />
+        </section>
       </div>
-    </div>
+    </>
   );
 }
