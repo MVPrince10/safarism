@@ -19,4 +19,4 @@ The Google listing exists as "SAFARI SUPERMARKET LLC" with the right phone; Yelp
 
 ## Loose end
 
-`public/brand/logowithaddress.png` and `public/brand/mark2.png` sit untracked and unused in the main checkout. `public/photos/store-2.jpg`, `store-3.jpg` and `public/brand/lockup.webp` are tracked but no longer used. Their deletion needs an operator decision.
+`public/brand/logowithaddress.png` and `public/brand/mark2.png` sit untracked and unused in the main checkout. `public/brand/lockup.webp` is tracked but no longer used. Deleting them needs an operator decision.

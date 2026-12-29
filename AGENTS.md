@@ -18,7 +18,7 @@ node scripts/foods.mjs <folder>   # new food paintings, named <food id>.webp
 node scripts/brand-assets.mjs     # icons and the sharing picture
 ```
 
-`scripts/check-pages.mjs` opens every page in every language against a running build (`npx next start -p 3709`) and fails on console errors, sideways scroll, clipped or cut words, small text, short buttons, missing words, broken links or pictures, and any request to Formspree or another company. It needs `playwright-core`, which is not a dependency: pass its folder in `PLAYWRIGHT`. Parts: `phone,desk,sizes,sign,use,plain`, and `webkit` as the last argument for Safari's engine. Run it after any change to words, styles or pictures.
+`scripts/check-pages.mjs` opens every page in every language against a running build (`npx next start -p 3709`) and fails on console errors, sideways scroll, clipped or cut words, first foods whose names miss the first screen (360x640, 1440x810, 1280x720), small text, short buttons, missing words, broken links or pictures, and any request to Formspree or another company. It needs `playwright-core`, which is not a dependency: pass its folder in `PLAYWRIGHT`. Parts: `phone,desk,sizes,first,sign,use,plain`, and `webkit` as the last argument for Safari's engine. Run it after any change to words, styles or pictures.
 
 ## Where to change things
 
@@ -37,7 +37,7 @@ node scripts/brand-assets.mjs     # icons and the sharing picture
 - `components/store-schema.tsx`: schema.org `GroceryStore` on every page, special days included. `app/sitemap.ts` lists every page in every language.
 - `app/icon.png`, `app/apple-icon.png`, `app/opengraph-image.png`: static, made by `scripts/brand-assets.mjs`.
 - `public/table/`: the wood, the boards, the enamel rims, the painted letters. `letters.webp` has the sign's white behind it on purpose: it covers the real text of the name when it arrives.
-- `public/brand/`: the logo sources Prince supplied. `public/photos/store-1.jpg` is the only real photo of the store (`inside-800.webp` is its web size); `store-2` and `store-3` are not this store and must not be used.
+- `public/brand/`: the logo sources Prince supplied. `public/photos/store-1.jpg` is the only real photo of the store (`inside-800.webp` is its web size). The old `store-2.jpg` and `store-3.jpg` were not this store: removed, git keeps them, do not bring them back.
 
 ## Design: the market table
 

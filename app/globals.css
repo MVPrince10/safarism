@@ -85,8 +85,8 @@ svg { flex: none; width: 1.7em; height: 1.7em; fill: currentColor; }
 .langs.wide { display: none; }
 .pick summary { list-style: none; justify-content: flex-start; text-align: left; gap: .5rem; padding: .3rem .55rem; box-shadow: inset 0 0 0 .14rem var(--blue), 0 5px 0 var(--card), 4px 9px 8px var(--edge); }
 .pick summary::-webkit-details-marker { display: none; }
-.pick .speak { width: 2.1rem; height: 1.9rem; color: var(--blue); }
-.pick .down { width: 1.3rem; height: 1.3rem; color: var(--blue); }
+.pick .speak { width: min(2.1rem, 10.5vw); height: 1.9rem; color: var(--blue); }
+.pick .down { width: min(1.3rem, 6.5vw); height: 1.3rem; color: var(--blue); }
 .pick[open] .names > span { display: none; }
 .pick[open] .down { transform: rotate(180deg); }
 /* two lines of whole names: the ones that do not fit wrap out of sight, never cut through */
@@ -183,8 +183,11 @@ form .press { width: 100%; margin-top: .8rem; }
 }
 /* the smallest phones: sign and languages share a line, as on the inner pages */
 @media (max-width: 39.99rem) and (max-height: 40rem) {
-  .top:not(.brief) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .top:not(.brief) > .state, .top:not(.brief) > .pick[open] { grid-column: 1 / -1; } .top:not(.brief) > .state { order: 1; }
+  .top:not(.brief) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .top:not(.brief) > .state, .top:not(.brief) > .pick[open] { grid-column: 1 / -1; } .top:not(.brief) > .state { order: 1; }
   .top:not(.brief) .name.name { grid-template-columns: minmax(0, 7rem); justify-content: center; align-content: center; padding-inline: .7rem; } .top:not(.brief) .mark { display: none; }
+  .pick:not(.brief) summary { gap: .35rem; padding-inline: .4rem; } .pick:not(.brief) .speak { width: 1.4rem; height: 1.3rem; } .pick:not(.brief) .down { width: 1.1rem; height: 1.1rem; }
+  .here:not(.long) { gap: .3rem; } .here:not(.long) .press { padding-inline: .4rem; gap: .3rem; } .here:not(.long) .press svg { width: 1.3em; height: 1.3em; }
+  .strip-row:has(+ .laid) { gap: .5rem; margin-top: .15rem; } .strip-row:has(+ .laid) .strip { padding-inline: .5rem; } .strip-row:has(+ .laid) .type { flex-basis: 8.3rem; padding-inline: .35rem; gap: .3rem; } .strip-row:has(+ .laid) .type svg { width: 1.4em; height: 1.4em; }
 }
 /* a short phone, or one whose browser takes half the screen: the sign gives way so the first foods and their names show */
 @media (max-width: 39.99rem) and (max-height: 50rem) {
@@ -236,4 +239,15 @@ form .press { width: 100%; margin-top: .8rem; }
 @media (min-width: 80rem) {
   .here.long > div { display: block; } .here.long { flex-wrap: nowrap; } .here.long .press { flex: 0 0 11.4rem; }
 }
+/* a laptop: the head lies in one row and the first foods are smaller, so their names show too */
+@media (min-width: 75rem) and (max-height: 60rem) {
+  .stall .wrap { padding-top: .8rem; padding-bottom: 1.1rem; }
+  .top:not(.brief) { grid-template-columns: 28% minmax(0, 1fr) 17.5%; gap: .8rem 1.1rem; }
+  .top:not(.brief) .name { grid-row: auto; padding: .7rem 1.2rem .8rem; gap: .2rem .9rem; } .top:not(.brief) .letters { font-size: 2.6rem; } .top:not(.brief) .what { font-size: 1.12rem; }
+  .top:not(.brief) .state { padding: .8rem 1.2rem 1.1rem; } .top:not(.brief) .line { font-size: 1.6rem; } .top:not(.brief) .now svg { width: 3rem; height: 3rem; }
+  .top:not(.brief) .do { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .langs.wide { gap: .6rem .35rem; } .langs.wide .press { padding-inline: .4rem; }
+  .laid .food.food:nth-child(-n + 3) { margin-top: 1.4rem; margin-bottom: 0; } .laid .food:nth-child(-n + 3) .pic { justify-content: center; } .laid .food:nth-child(-n + 3) img { width: calc(var(--dw) * .78); }
+}
+@media (min-width: 75rem) and (max-height: 46rem) { .laid .food:nth-child(-n + 3) img { width: calc(var(--dw) * .56); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

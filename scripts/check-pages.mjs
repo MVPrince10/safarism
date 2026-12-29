@@ -47,6 +47,7 @@ const look = (big) => {
     const r = e.getBoundingClientRect();
     if (e.closest(".letters")) continue; // the logo: its picture covers these words
     if (e.closest(".names") && r.top >= e.closest(".names").getBoundingClientRect().bottom - 1) continue; // whole names that wrap out of sight on purpose
+    if (e.closest(".names") && r.right > e.closest(".names").getBoundingClientRect().right + 1) out.push(`language cut "${text(e)}"`);
     if (parseFloat(s.fontSize) < 17.9) out.push(`small ${s.fontSize} "${text(e)}"`);
     if (r.left < -1 || r.right > W + 1) out.push(`off screen "${text(e)}"`);
     if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth && s.display !== "inline") out.push(`clipped "${text(e)}"`);
@@ -130,6 +131,21 @@ async function sizes(w, h, big) {
     for (const m of await page.evaluate(look, big)) fail(`${w}${big ? " at 200%" : ""} ${site(lang, p)} ${m}`);
   }
   await page.context().close();
+}
+
+/** The first screen on a short phone and on a laptop: the first foods show whole, names too, whatever the sign says. */
+async function first() {
+  for (const [w, h, count] of [[360, 640, 2], [1440, 810, 3], [1280, 720, 3]]) for (const at of [OPEN, "2026-12-29T13:00:00Z", "2026-12-30T03:00:00Z"]) { // open, closed in the morning, closed at night
+    const page = await tab({ w, h, at });
+    for (const lang of langs) {
+      await visit(page, site(lang));
+      await page.evaluate(() => document.fonts.ready);
+      const room = await page.evaluate((n) => { const bar = document.querySelector(".bar"); return (bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight) - Math.max(...[...document.querySelectorAll(".laid .food")].slice(0, n).map((f) => f.getBoundingClientRect().bottom)); }, count);
+      if (room < 6) fail(`${w}x${h} ${at} ${lang}: the first names miss the first screen by ${Math.round(6 - room)}`);
+      for (const m of await page.evaluate(look)) fail(`${w}x${h} ${at} ${site(lang)} ${m}`);
+    }
+    await page.context().close();
+  }
 }
 
 /** The sign at the times that go wrong, in every language, and on special days. */
@@ -255,7 +271,7 @@ const parts = {
   phone: () => Promise.all([every(390, 844, langs.slice(0, half)), every(390, 844, langs.slice(half))]),
   desk: () => Promise.all([every(1440, 900, langs.slice(0, half)), every(1440, 900, langs.slice(half))]),
   sizes: () => Promise.all([sizes(360, 740), sizes(768, 1024), sizes(390, 844, true)]),
-  sign, use, plain,
+  first, sign, use, plain,
 };
 for (const name of only ? only.split(",") : Object.keys(parts)) {
   const from = Date.now();
